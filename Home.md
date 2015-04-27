@@ -12,8 +12,10 @@ vcsh repo submodules update --init --recursive
 
 It works by monkey-patching `git-submodules` in-memory. This approach proves to be robust and stable enough to use.
 
-If you're using [mr](), you may also choose to install add following hook to `[DEFAULT]` section in your `.mrconfig`:
+If you're using [mr](https://github.com/joeyh/myrepos), you may also choose to install add following hook to `[DEFAULT]` section in your `.mrconfig`:
 
 ```bash
 post_update = vcshrepo=${MR_REPO##*/}; vcshrepo=${vcshrepo%.git}; vcsh $vcshrepo submodule update --init --recursive
 ```
+
+This will automatically update submodules on vcsh repo checkout/update
