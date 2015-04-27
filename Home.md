@@ -1,0 +1,19 @@
+Welcome to the vcsh-modules wiki!
+
+This project is intended for improving support of git submodules in [vcsh](https://github.com/RichiH/vcsh).
+
+Short usage instructions:
+```bash
+# get config files (assumes that those are in $HOME/.config/vcsh)
+vcsh clone https://github.com/lierdakil/vcsh-modules.git vcsh-modules
+vcsh repo submodules add ...
+vcsh repo submodules update --init --recursive
+```
+
+It works by monkey-patching `git-submodules` in-memory. This approach proves to be robust and stable enough to use.
+
+If you're using [mr](), you may also choose to install add following hook to `[DEFAULT]` section in your `.mrconfig`:
+
+```bash
+post_update = vcshrepo=${MR_REPO##*/}; vcshrepo=${vcshrepo%.git}; vcsh $vcshrepo submodule update --init --recursive
+```
