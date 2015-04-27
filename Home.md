@@ -10,6 +10,8 @@ vcsh repo submodules add ...
 vcsh repo submodules update --init --recursive
 ```
 
+Note that this uses `~/.config/vcsh/config` file to set up some environment variables, so you'll have to patch-in your own config if you have one.
+
 It works by monkey-patching `git-submodules` in-memory. This approach proves to be robust and stable enough to use.
 
 If you're using [mr](https://github.com/joeyh/myrepos), you may also choose to install add following hook to `[DEFAULT]` section in your `.mrconfig`:
