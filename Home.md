@@ -21,3 +21,12 @@ post_update = vcshrepo=${MR_REPO##*/}; vcshrepo=${vcshrepo%.git}; vcsh $vcshrepo
 ```
 
 This will automatically update submodules on vcsh repo checkout/update
+
+You may also want to add this repo to mr config:
+
+`$HOME/.config/mr/available.d/vcsh-modules.vcsh`
+```
+[$HOME/.config/vcsh/repo.d/vcsh-modules.git]
+checkout = vcsh clone https://github.com/lierdakil/vcsh-modules.git vcsh-modules
+push = :
+```
