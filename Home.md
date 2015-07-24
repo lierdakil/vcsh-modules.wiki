@@ -6,8 +6,8 @@ Short usage instructions:
 ```bash
 # get config files (assumes that those are in $HOME/.config/vcsh)
 vcsh clone https://github.com/lierdakil/vcsh-modules.git vcsh-modules
-vcsh repo submodules add ...
-vcsh repo submodules update --init --recursive
+vcsh repo submodule add ...
+vcsh repo submodule update --init --recursive
 ```
 
 Note that this uses `~/.config/vcsh/config` file to set up some environment variables, so you'll have to patch-in your own config if you have one.
