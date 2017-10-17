@@ -13,7 +13,8 @@ vcsh repo submodule update --init --recursive
 Note that this uses `~/.config/vcsh/config` file to set up some environment variables, so you'll have to patch-in your own config if you have one.
 
 ~~It works by monkey-patching `git-submodules` in-memory. This approach proves to be robust and stable enough to use.~~
-Recent git versions use a binary file called `git-submodule--helper`, so I had to switch to LD_PRELOAD hook. It will be automatically built with `gcc` in PATH (if any). If you don't have one, install it.
+~~Recent git versions use a binary file called `git-submodule--helper`, so I had to switch to LD_PRELOAD hook. It will be automatically built with `gcc` in PATH (if any). If you don't have one, install it.~~
+Git versions at least since 2.14 changed it up again. It's back to monkey-patching, but environment setup is a little different. For now, try using `eval-injection-new` branch if on recent git release and `master` doesn't work.
 
 If you're using [mr](https://github.com/joeyh/myrepos), you may also choose to install add following hook to `[DEFAULT]` section in your `.mrconfig`:
 
