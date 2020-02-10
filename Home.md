@@ -15,7 +15,9 @@ Note that this uses `~/.config/vcsh/config` file to set up some environment vari
 ~~It works by monkey-patching `git-submodules` in-memory. This approach proves to be robust and stable enough to use.~~
 ~~Recent git versions use a binary file called `git-submodule--helper`, so I had to switch to LD_PRELOAD hook. It will be automatically built with `gcc` in PATH (if any). If you don't have one, install it.~~
 
-Git versions at least since 2.14 changed it up again. Now I have to juggle symlinks, which works most of the time, but git sure doesn't make it easy. For now, try using `symlink-substitution` branch if on recent git release and `master` doesn't work.
+~~Git versions at least since 2.14 changed it up again. Now I have to juggle symlinks, which works most of the time, but git sure doesn't make it easy. For now, try using `symlink-substitution` branch if on recent git release and `master` doesn't work.~~
+
+It basically works by juggling hard links. This is probably the most robust, but also the most hacky way to make it work. Since git keeps changing stuff up (as if there's literally zero executive direction in that project...), I've ultimately opted for the option that is least-dependent on git internals.
 
 If you're using [mr](https://github.com/joeyh/myrepos), you may also choose to install add following hook to `[DEFAULT]` section in your `.mrconfig`:
 
