@@ -25,6 +25,14 @@ If you're using [mr](https://github.com/joeyh/myrepos), you may also choose to i
 post_update = vcshrepo=${MR_REPO##*/}; vcshrepo=${vcshrepo%.git}; vcsh $vcshrepo submodule update --init --recursive
 ```
 
+Also, please note that since vcsh-submodules works by linking/unlinking files in the file system, parallel operations on different repositories are not supported, hence you likely also need
+
+```bash
+jobs = 1
+```
+
+in your `.mrconfig`
+
 This will automatically update submodules on vcsh repo checkout/update
 
 You may also want to add this repo to mr config:
